@@ -473,3 +473,30 @@ details { scroll-margin-top:32px; }
   header .brand span small { font-size:13px; }
   header .brand { gap:7px; }
 }
+
+.contact-panel {
+  background:var(--wine);
+  color:white;
+  padding:clamp(22px,4vw,60px);
+  text-align:right;
+  border-radius:4px;
+  position:relative;
+}
+.invitation .contact-panel { width:min(92%,1360px); margin:9vw auto 0; }
+.contact-panel :is(h1,h2) { font-size:clamp(38px,5vw,68px); font-weight:900; line-height:1.4; }
+.contact-panel .channels {
+  border-top:1px solid #ffffff50;
+  margin-top:24px;
+  padding:24px 0 0;
+}
+.contact-panel .channel { padding:8px; gap:12px; border-radius:8px; }
+.contact-panel .channel svg { background:#ffffff18; border:1px solid #ffffff70; }
+.contact-panel .channel small { color:white; }
+.contact-panel .channel:hover { background:#0003; color:white; }
+.contact-panel a:focus-visible { outline-color:white; }
+@media(max-width:560px) {
+  .contact-panel { padding:20px 14px; }
+  .contact-panel .channel { gap:6px; padding:6px 0; }
+  .contact-panel .channel svg { width:44px; height:44px; padding:10px; }
+  .contact-panel .channels { row-gap:18px; }
+}
