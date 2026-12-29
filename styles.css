@@ -217,8 +217,7 @@ header nav a:last-child, .btn, .outline, .filter, .closing, .paper, .choice, .ca
 #selected > .btn { display:flex; width:fit-content; margin:26px auto 0; }
 .portfolio .field-story { padding:0; background:none; }
 .portfolio .field-story img { border-radius:0; }
-.expertise > a { display:grid; align-items:center; grid-template-columns: 2fr 3fr auto; gap:24px; padding:28px 0; border-top:1px solid var(--line); }
-.expertise > a::after { content:'â†–'; font-size:26px; }
+.expertise > article { display:grid; align-items:center; grid-template-columns: 2fr 3fr auto; gap:24px; padding:28px 0; border-top:1px solid var(--line); }
 .portfolio #contact { margin-top:0; padding-top:40px; }
 @media(max-width:900px) {
   .portfolio header .wrap { width:94%; }
@@ -232,9 +231,9 @@ header nav a:last-child, .btn, .outline, .filter, .closing, .paper, .choice, .ca
   .opening-copy { max-width:100%; }
   .opening h1 { font-size:clamp(41px,10.6vw,65px); }
   .opening-scene::after { background:linear-gradient(#0009,transparent 22%,#0007 42%,#050505 97%); }
-  .study, .expertise > a { grid-template-columns:1fr; gap:16px; }
+  .study, .expertise > article { grid-template-columns:1fr; gap:16px; }
   .study { padding-block:26px; }
-  .expertise > a { grid-template-columns:1fr auto; gap:6px; }
+  .expertise > article { grid-template-columns:1fr auto; gap:6px; }
   .expertise span { grid-row:2; grid-column:1/-1; }
   .portfolio .section-head { margin-bottom:28px; }
 }
@@ -275,8 +274,7 @@ header nav a:last-child, .btn, .outline, .filter, .closing, .paper, .choice, .ca
 .office-lead p { padding-top:50px; color:#ccc; }
 .office-lead::before { content:''; position:absolute; top:0; bottom:2vw; right:50%; border-right:1px solid #292929; }
 .portfolio .expertise { width:min(77%,1160px); }
-.expertise > a { grid-template-columns:1fr 3fr 3fr; }
-.expertise > a::after {content:none}
+.expertise > article { grid-template-columns:1fr 3fr 3fr; }
 .expertise small {color:#999}
 .timeline { padding:9vw 0; }
 .timeline .pager { margin:0; }
@@ -335,7 +333,7 @@ header nav a:last-child, .btn, .outline, .filter, .closing, .paper, .choice, .ca
   .office-lead::before {display:none;}
   .office-lead p {padding:0;}
   .portfolio .expertise,.timeline { padding-block:64px; }
-  .expertise > a {grid-template-columns:auto 1fr; gap:14px;}
+  .expertise > article {grid-template-columns:auto 1fr; gap:14px;}
   .track { overflow:hidden; }
   .track article {flex:0 0 100%;}
   .envelope {width:96%;padding-bottom:36vw;}
@@ -390,13 +388,13 @@ html:has(.viewer[open]) { overflow:hidden; }
 .viewer .dismiss { position:absolute; top:8px; left:8px; z-index:1; font:28px Arial; }
 .viewer-controls { display:flex; align-items:center; justify-content:center; gap:24px; padding:10px; }
 .viewer button:hover { background:var(--wine); }
-nav a:not(:last-child), .expertise > a, .panel, .textlink { position:relative; }
-nav a:not(:last-child)::after, .expertise > a::before, .panel::before, .textlink::after {
+nav a:not(:last-child), .panel, .textlink { position:relative; }
+nav a:not(:last-child)::after, .panel::before, .textlink::after {
   content:''; position:absolute; bottom:0; right:0; height:2px; width:100%;
   background:var(--wine); transform:scaleX(0); transform-origin:right;
 }
 nav [aria-current] { text-decoration:none; }
-nav a[aria-current]::after, nav a:hover::after, .expertise > a:is(:hover,:focus-visible)::before,
+nav a[aria-current]::after, nav a:hover::after,
 .panel:hover::before, .textlink:hover::after { transform:scaleX(1); }
 summary { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 summary::-webkit-details-marker { display:none; }
@@ -428,8 +426,8 @@ details { scroll-margin-top:32px; }
   .intro h1::before, .studio-line::before { transform-origin:right; animation:reading .65s ease-out backwards; }
   .down::after { animation:line-in 1.3s ease-out both; transform-origin:top; }
   @keyframes line-in { from {transform:scaleY(0)} to {transform:scaleY(1)} }
-  nav a::after, .expertise > a::before, .panel::before, .textlink::after, summary::after,
-  .people .portrait::after, .channel svg, .pager button, .btn, .expertise h3, .card div > span {
+  nav a::after, .panel::before, .textlink::after, summary::after,
+  .people .portrait::after, .channel svg, .pager button, .btn, .card div > span {
     transition:transform .35s ease, color .25s, background-color .25s;
   }
   .expand-photo img, .study img, .card img { transition:scale .7s cubic-bezier(.2,.7,.25,1),filter .4s; }
@@ -443,7 +441,6 @@ details { scroll-margin-top:32px; }
     .btn:hover, .pager button:hover { transform:translateY(-3px); }
     .expand-photo:hover img { scale:1.04; }
     .study a:hover img, .card:hover img { scale:1.018; filter:brightness(1.09); }
-    .expertise > a:hover h3 { transform:translateX(-8px); }
     a.channel:hover svg, .card:hover div > span { transform:rotate(-9deg) scale(1.07); }
   }
   @media(max-width:767px) {

@@ -23,7 +23,7 @@ for (const button of document.querySelectorAll('[data-filter]')) {
 function startScrollEntries() {
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   if (preference.matches || !('IntersectionObserver' in window)) return;
-  const candidates = document.querySelectorAll('main h2, main h3, main img, main .card, .people article, .expertise > a, .channel, .studio-intro h1, .closing h1');
+  const candidates = document.querySelectorAll('main h2, main h3, main img, main .card, .people article, .expertise > article, .channel, .studio-intro h1, .closing h1');
   const observer = new IntersectionObserver(entries => {
     let previousRow = null;
     let delay = 0;
@@ -43,7 +43,7 @@ function startScrollEntries() {
     }
   }, { threshold: 0 });
   for (const item of candidates) {
-    if (item.closest('.opening, .fan') || item.parentElement.closest('.card, .people article, .expertise > a, .study')) continue;
+    if (item.closest('.opening, .fan') || item.parentElement.closest('.card, .people article, .expertise > article, .study')) continue;
     item.classList.add('motion-wait');
     observer.observe(item);
   }
