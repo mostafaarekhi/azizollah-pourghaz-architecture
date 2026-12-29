@@ -496,3 +496,8 @@ details { scroll-margin-top:32px; }
   .contact-panel .channel svg { width:44px; height:44px; padding:10px; }
   .contact-panel .channels { row-gap:18px; }
 }
+.viewer img { height: min(64svh,780px); max-width:100%; }
+.viewer .caption { max-width:680px; margin:14px auto 0; padding-inline:16px; }
+.viewer .caption h2 { font-size:24px; }
+.viewer .caption p { color:var(--muted); font-size:16px; }
+@media(max-width:600px) { .viewer img { height:50svh; } }

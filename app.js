@@ -115,11 +115,11 @@ function onSwipe(area, move) {
 }
 
 document.addEventListener('click', event => {
-  if (!event.target.closest('header')) toggleMenu(false);
+  if (!event.target.closest('header') || event.target.closest('nav a')) toggleMenu(false);
 });
 const viewer = document.querySelector('.viewer');
 if (viewer) {
-  const photos = [...document.querySelectorAll('.project-photos img')];
+  let photos = [];
   const preview = viewer.querySelector('img');
   let active = 0;
   function showPhoto(step) {
@@ -129,18 +129,28 @@ if (viewer) {
     viewer.querySelector('output').textContent = (active + 1).toLocaleString('fa') + ' از ' + photos.length.toLocaleString('fa');
     reveal(preview, step);
   }
-  photos.forEach((photo, index) => {
-    const trigger = document.createElement('button');
-    trigger.className = 'expand-photo';
-    trigger.setAttribute('aria-label', 'بزرگ‌نمایی ' + photo.alt);
-    photo.replaceWith(trigger);
-    trigger.append(photo);
-    trigger.addEventListener('click', () => {
-      active = index;
-      viewer.showModal();
-      showPhoto(0);
-    });
+  function openProject() {
+    const card = [...document.querySelectorAll('.card')].find(item => item.hash === location.hash);
+    if (!card) {
+      if (viewer.open) viewer.close();
+      return;
+    }
+    const cover = card.querySelector('img');
+    const title = card.querySelector('h3').textContent;
+    photos = [cover, {src: cover.src.replace('.webp', '-detail.webp'), alt: 'نمای دوم ' + title}];
+    viewer.querySelector('h2').textContent = title;
+    viewer.querySelector('p').textContent = card.dataset.description;
+    active = 0;
+    if (!viewer.open) viewer.showModal();
+    showPhoto(0);
+  }
+  window.addEventListener('hashchange', openProject);
+  viewer.addEventListener('close', () => {
+    if (location.hash && !viewer.open && [...document.querySelectorAll('.card')].some(card => card.hash === location.hash)) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
   });
+  openProject();
   viewer.querySelector('.dismiss').onclick = () => viewer.close();
   viewer.querySelectorAll('[data-move]').forEach(button => {
     button.onclick = () => showPhoto(Number(button.dataset.move));
