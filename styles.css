@@ -321,10 +321,10 @@ header nav a:last-child, .btn, .outline, .filter, .closing, .paper, .choice, .ca
 .envelope .channel { padding:12px 0; border-bottom:1px solid #222; border-radius:0; }
 .envelope .channel span { display:flex; align-items:center; justify-content:space-between; flex:1; }
 .envelope .channel svg { width:36px;height:36px;padding:8px; }
-.photo-footer { margin:0; min-height:60vw; border:0; padding:8vw 0; background:linear-gradient(#000a,transparent 75%),url(facade.webp) center 55%/cover; }
-.photo-footer .footline { color:white; border:0; align-items:start; }
+.photo-footer { margin:0; border:0; padding:clamp(20px,3vw,48px) 0; background:linear-gradient(#000b,#0009),url(facade.webp) center 55%/cover; }
+.photo-footer .footline { color:white; border:0; align-items:center; padding:0; }
 .photo-footer .footline div { display:grid; }
-.photo-footer .mark { width:9vw;height:9vw;color:white; }
+.photo-footer .mark { width:clamp(48px,5vw,76px);height:auto;color:white; }
 @media(max-width:767px){
   .portfolio .opening { min-height:90svh; padding:160px 6% 76px; }
   .portfolio .opening h1 { font-size:11vw; }
@@ -342,8 +342,8 @@ header nav a:last-child, .btn, .outline, .filter, .closing, .paper, .choice, .ca
   .envelope .channels {width:92%;padding:22px 4%;}
   .envelope .channel {gap:8px;font-size:16px;}
   .envelope .channel small {font-size:13px;}
-  .photo-footer {min-height:110vw;}
-  .photo-footer .footline {gap:20px;}
+  .photo-footer .footline div:first-child { grid-template-columns:repeat(2,auto); column-gap:18px; }
+  .photo-footer .footline {gap:10px 16px;}
 }
 .envelope .channel { flex-direction:row; text-align:right; }
 
