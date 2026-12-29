@@ -373,13 +373,10 @@ header nav a:last-child, .btn, .outline, .filter, .closing, .paper, .choice, .ca
 
 /* Portfolio motion and full-screen photography */
 .invitation { position:relative; }
-.orbit-control, .viewer button {
+.viewer button {
   display:grid; place-items:center; width:46px; height:46px;
   background:#101010cf; color:white; border:1px solid #ffffff59; border-radius:50%;
 }
-.orbit-control { position:absolute; top:8px; left:5%; z-index:1; font:16px Arial; }
-.fan.paused img { animation-play-state:paused; }
-@media(prefers-reduced-motion:reduce) { .orbit-control {display:none;} }
 .expand-photo { display:block; width:100%; align-self:start; position:relative; overflow:hidden; cursor:zoom-in; }
 .expand-photo img { width:100%; }
 .expand-photo::after {
@@ -392,7 +389,7 @@ html:has(.viewer[open]) { overflow:hidden; }
 .viewer img { margin:auto; max-width:100%; height:calc(94svh - 70px); object-fit:contain; }
 .viewer .dismiss { position:absolute; top:8px; left:8px; z-index:1; font:28px Arial; }
 .viewer-controls { display:flex; align-items:center; justify-content:center; gap:24px; padding:10px; }
-.viewer button:hover,.orbit-control:hover { background:var(--wine); }
+.viewer button:hover { background:var(--wine); }
 nav a:not(:last-child), .expertise > a, .panel, .textlink { position:relative; }
 nav a:not(:last-child)::after, .expertise > a::before, .panel::before, .textlink::after {
   content:''; position:absolute; bottom:0; right:0; height:2px; width:100%;
@@ -463,7 +460,6 @@ details { scroll-margin-top:32px; }
 @media(max-width:767px) {
   .portfolio header .wrap { min-height:72px; }
   .portfolio .opening-copy { padding-top:0; }
-  .orbit-control { top:32vw; left:3%; }
 }
 .brand span { line-height:1.35; white-space:nowrap; font-size:21px; }
 .brand span small { display:block; font-size:14px; font-weight:500; }

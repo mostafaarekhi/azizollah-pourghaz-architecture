@@ -117,13 +117,6 @@ function onSwipe(area, move) {
 document.addEventListener('click', event => {
   if (!event.target.closest('header')) toggleMenu(false);
 });
-const orbit = document.querySelector('.orbit-control');
-orbit?.addEventListener('click', () => {
-  const paused = orbit.nextElementSibling.classList.toggle('paused');
-  orbit.textContent = paused ? '▶' : 'Ⅱ';
-  orbit.setAttribute('aria-label', paused ? 'ادامهٔ چرخش تصاویر' : 'توقف چرخش تصاویر');
-});
-
 const viewer = document.querySelector('.viewer');
 if (viewer) {
   const photos = [...document.querySelectorAll('.project-photos img')];
