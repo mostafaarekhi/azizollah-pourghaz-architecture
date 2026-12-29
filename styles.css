@@ -498,3 +498,20 @@ details { scroll-margin-top:32px; }
 .viewer .caption h2 { font-size:24px; }
 .viewer .caption p { color:var(--muted); font-size:16px; }
 @media(max-width:600px) { .viewer img { height:50svh; } }
+@media (hover:hover) {
+  .expertise > article { position:relative; }
+  .expertise > article::before {
+    content:"";
+    position:absolute;
+    inset: auto 0 0;
+    height:2px;
+    background:var(--wine);
+    transform:scaleX(0);
+    transform-origin:right;
+  }
+  .expertise > article:hover::before { transform:scaleX(1); }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .expertise > article::before, .expertise > article h3 { transition:transform .35s ease; }
+  .expertise > article:hover h3 { transform:translateX(-8px); }
+}
